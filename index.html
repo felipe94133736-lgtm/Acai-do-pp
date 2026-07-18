@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Açaí do PP | Peça pelo WhatsApp</title>
+<meta name="description" content="Açaí do PP — o açaí mais recheado da cidade. Monte o seu, escolha o tamanho e peça direto pelo WhatsApp com entrega ou retirada.">
+<meta name="theme-color" content="#3B0F5C">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Açaí do PP">
+<meta property="og:description" content="Monte seu açaí do jeito que você quiser e peça em segundos pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/logo-acai.jpg">
+<meta property="og:locale" content="pt_BR">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+<!-- Performance: preconnect + preload dos recursos críticos -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/logo-acai.jpg" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="nav-wrap container">
+    <a href="#topo" class="brand" aria-label="Açaí do PP — início">
+      <span class="brand-mark" aria-hidden="true">🍇</span> Açaí do PP
+    </a>
+    <ul class="nav-links">
+      <li><a href="#cardapio">Cardápio</a></li>
+      <li><a href="#tradicional">Tradicional</a></li>
+      <li><a href="#barcas">Barcas</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="topo">
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-badge">🚀 Peça em menos de 1 minuto pelo WhatsApp</span>
+      <h1>O açaí mais <span>recheado</span> da cidade é o Açaí do PP</h1>
+      <p class="lead">Monte o seu do jeitinho que quiser: escolha o tamanho, remova o que não curte e adicione Nutella ou chantininho. Fácil, rápido e sem sair de casa.</p>
+      <div class="hero-ctas">
+        <a href="#cardapio" class="btn btn-primary">Peça Agora 🍧</a>
+        <a href="https://www.instagram.com/acaidopp?igsh=czY3ZGk4YXB4YnVp" target="_blank" rel="noopener" class="btn btn-outline">Instagram</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="bowl-hero"><img src="assets/logo-acai.jpg" alt="Logo Açaí do PP" width="380" height="380" fetchpriority="high" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST STRIP ============ -->
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item"><span class="ic">🛵</span> Entrega ou retirada</div>
+    <div class="trust-item"><span class="ic">💳</span> Pix, cartão ou dinheiro</div>
+    <div class="trust-item"><span class="ic">📱</span> Pedido direto no WhatsApp</div>
+  </div>
+</div>
+
+<!-- ============ CATEGORY NAV (preenchido via JS) ============ -->
+<nav class="cat-nav" id="catNav" aria-label="Categorias do cardápio">
+  <div class="cat-nav-inner" id="catNavInner"></div>
+</nav>
+
+<!-- ============ CARDÁPIO (gerado via JS) ============ -->
+<main id="cardapio" class="container"></main>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contato">
+  <div class="container footer-grid">
+    <div>
+      <h4>🍇 Açaí do PP</h4>
+      <p>O seu açaí, do seu jeito.<br>Peça pelo WhatsApp e receba fresquinho.</p>
+    </div>
+    <div>
+      <h4>Atendimento</h4>
+      <p>WhatsApp: (61) 99277-2425<br>Todos os dias, das 12h às 22h</p>
+    </div>
+    <div>
+      <h4>Formas de pagamento</h4>
+      <p>Pix · Cartão de crédito · Cartão de débito · Dinheiro</p>
+    </div>
+  </div>
+  <div class="footer-bottom container">© 2026 Açaí do PP — Todos os direitos reservados.</div>
+</footer>
+
+<!-- ============ FLOATING BUTTONS ============ -->
+<button class="fab-wa" id="openCartBtn" aria-label="Abrir carrinho">🛒<span class="cart-count" id="cartCount" style="position:absolute; top:-4px; right:-4px;">0</span></button>
+<button class="fab-top" id="fabTop" aria-label="Voltar ao topo">↑</button>
+
+<!-- ============ CUSTOMIZE MODAL ============ -->
+<div class="overlay" id="customizeOverlay">
+  <div class="modal" id="customizeModal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="closeCustomize" aria-label="Fechar">✕</button>
+    <div class="modal-body">
+    <span class="eyebrow" id="custCategory">Categoria</span>
+    <h3 id="custTitle">Produto</h3>
+    <div class="modal-sub" id="custPrice">R$ 0,00</div>
+
+    <span class="field-label">Como você quer seu açaí?</span>
+    <div class="choice-group">
+      <label class="choice-option"><input type="radio" name="ingChoice" value="completo" checked> Completo (com todos os ingredientes)</label>
+      <label class="choice-option"><input type="radio" name="ingChoice" value="parcial"> Não quero alguns ingredientes</label>
+    </div>
+
+    <div id="removableBlock" class="hidden-block">
+      <span class="field-label">Marque o que deseja remover</span>
+      <div class="check-grid" id="removableGrid"></div>
+    </div>
+
+    <span class="field-label">Adicionais pagos</span>
+    <div id="addonsBlock">
+      <label class="addon-item"><span><input type="checkbox" id="addonNutella"> Nutella</span><span class="price">+ R$ 5,00</span></label>
+      <label class="addon-item"><span><input type="checkbox" id="addonChantininho"> Chantininho</span><span class="price">+ R$ 4,00</span></label>
+    </div>
+
+    <span class="field-label">Observações (opcional)</span>
+    <textarea id="custObs" placeholder="Ex: pouco açúcar, capa a parte..."></textarea>
+
+    <div class="qty-row">
+      <span class="field-label" style="margin-top:0;">Quantidade</span>
+      <div class="stepper">
+        <button type="button" id="custQtyMinus" aria-label="Diminuir quantidade">−</button>
+        <span id="custQty">1</span>
+        <button type="button" id="custQtyPlus" aria-label="Aumentar quantidade">+</button>
+      </div>
+    </div>
+    </div>
+
+    <div class="modal-footer">
+      <div class="total-preview"><small>Total</small><span id="custTotal">R$ 0,00</span></div>
+      <button class="btn btn-primary" id="custAddBtn">Adicionar ao carrinho</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CART PANEL ============ -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-panel" id="cartPanel" aria-label="Carrinho de compras">
+  <div class="cart-head">
+    <div class="cart-head-top">
+      <div class="cart-head-title"><span class="mark">🍇</span>Sua sacolinha</div>
+      <button class="modal-close" id="closeCart" aria-label="Fechar carrinho">✕</button>
+    </div>
+    <div class="cart-head-sub" id="cartHeadSub">Nenhum item por aqui ainda</div>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty"><div class="cart-empty-bowl">🍧</div>Seu carrinho está vazio.<br>Adicione um açaí delicioso!</div>
+  </div>
+  <div class="cart-summary">
+    <div class="row"><span>Subtotal</span><span id="cartSubtotal">R$ 0,00</span></div>
+    <div class="row total"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
+    <button class="btn btn-primary btn-full" id="goCheckoutBtn" style="margin-top:14px;">Finalizar Pedido</button>
+  </div>
+</aside>
+
+<!-- ============ CHECKOUT MODAL ============ -->
+<div class="overlay" id="checkoutOverlay">
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="closeCheckout" aria-label="Fechar">✕</button>
+    <div class="modal-body">
+    <span class="eyebrow">Quase lá</span>
+    <h3>Finalizar pedido</h3>
+
+    <div class="form-group">
+      <label for="ckNome">Nome</label>
+      <input type="text" id="ckNome" placeholder="Seu nome completo">
+    </div>
+    <div class="form-group">
+      <label for="ckTelefone">Telefone</label>
+      <input type="tel" id="ckTelefone" placeholder="(61) 90000-0000">
+    </div>
+
+    <div class="form-group">
+      <label>Tipo de pedido</label>
+      <div class="segmented">
+        <label><input type="radio" name="tipoPedido" value="retirada" checked><span>🏠 Retirada</span></label>
+        <label><input type="radio" name="tipoPedido" value="entrega"><span>🛵 Entrega</span></label>
+      </div>
+    </div>
+
+    <div id="enderecoBlock" class="hidden-block">
+      <div class="form-group" style="margin-top:0;">
+        <label for="ckEndereco">Endereço</label>
+        <textarea id="ckEndereco" rows="2" placeholder="Endereço"></textarea>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Forma de pagamento</label>
+      <div class="pay-grid">
+        <label class="pay-opt"><input type="radio" name="pagamento" value="Pix" checked> Pix</label>
+        <label class="pay-opt"><input type="radio" name="pagamento" value="Cartão de Crédito"> Cartão de Crédito</label>
+        <label class="pay-opt"><input type="radio" name="pagamento" value="Cartão de Débito"> Cartão de Débito</label>
+        <label class="pay-opt"><input type="radio" name="pagamento" value="Dinheiro"> Dinheiro</label>
+      </div>
+    </div>
+
+    <div id="trocoPergunta" class="hidden-block form-group">
+      <label>Precisa de troco?</label>
+      <div class="segmented">
+        <label><input type="radio" name="precisaTroco" value="sim"><span>Sim</span></label>
+        <label><input type="radio" name="precisaTroco" value="nao" checked><span>Não</span></label>
+      </div>
+    </div>
+    <div id="trocoValorBlock" class="hidden-block form-group">
+      <label for="ckTroco">Troco para quanto?</label>
+      <input type="text" id="ckTroco" placeholder="Ex: R$ 50,00">
+    </div>
+    </div>
+
+    <div class="modal-footer">
+      <div class="total-preview"><small>Total do pedido</small><span id="checkoutTotal">R$ 0,00</span></div>
+      <button class="btn btn-primary" id="sendWhatsBtn">Enviar no WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">✅ Item adicionado ao carrinho!</div>
+
+<script src="js/script.js" defer></script>
+</body>
+</html>
